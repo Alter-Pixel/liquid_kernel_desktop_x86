@@ -2096,6 +2096,7 @@ bool cpufreq_driver_test_flags(u16 flags)
 {
 	return !!(cpufreq_driver->flags & flags);
 }
+EXPORT_SYMBOL_GPL(cpufreq_driver_test_flags);
 
 /**
  * cpufreq_get_current_driver - Return the current driver's name.
@@ -2303,6 +2304,7 @@ void cpufreq_driver_adjust_perf(struct cpufreq_policy *policy,
 {
 	cpufreq_driver->adjust_perf(policy, min_perf, target_perf, max_perf, capacity);
 }
+EXPORT_SYMBOL_GPL(cpufreq_driver_adjust_perf);
 
 /**
  * cpufreq_driver_has_adjust_perf - Check "direct fast switch" callback.
@@ -2314,6 +2316,7 @@ bool cpufreq_driver_has_adjust_perf(void)
 {
 	return !!cpufreq_driver->adjust_perf;
 }
+EXPORT_SYMBOL_GPL(cpufreq_driver_has_adjust_perf);
 
 /* Must set freqs->new to intermediate frequency */
 static int __target_intermediate(struct cpufreq_policy *policy,
